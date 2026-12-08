@@ -368,6 +368,22 @@
             margin-top: 18px;
         }
 
+        .mensagem-convite {
+            margin-top: 36px;
+            font-size: clamp(12px, 1.5vw, 15px);
+            line-height: 1.7;
+            letter-spacing: 0.03em;
+        }
+
+        .mensagem-convite p {
+            margin: 0 0 12px;
+        }
+
+        .mensagem-convite strong {
+            color: #790b2e;
+            font-weight: 600;
+        }
+
         .convite-evento {
             margin-top: 20px;
         }
@@ -560,44 +576,8 @@
 </head>
 
 <body class="relative overflow-x-hidden">
-    <!-- Canvas para Partículas de Brilho -->
-    <canvas id="sparkle-canvas"></canvas>
-
-    <!-- ENVELOPE / PORTAS 3D DE ABERTURA EM BRANCO & MARFIM -->
-    <div id="gatefold-container"
-        class="gatefold-wrapper fixed inset-0 z-50 flex items-center justify-center bg-stone-900/40 backdrop-blur-sm overflow-hidden">
-        <div class="gatefold-overlay absolute inset-0 bg-stone-900/30 transition-opacity duration-700"></div>
-
-        <!-- Porta Esquerda -->
-        <div
-            class="gatefold-door-left absolute top-0 left-0 w-1/2 h-full border-r border-gold-400/40 flex flex-col justify-between z-20 shadow-2xl">
-            <div class="borda-esquerda">
-                <img src="borda-esquerda.svg" alt="Ícone de Coração" class="" />
-            </div>
-        </div>
-
-        <!-- Porta Direita -->
-        <div
-            class="gatefold-door-right absolute top-0 right-0 w-1/2 h-full border-l border-gold-400/40 flex flex-col justify-between z-20 shadow-2xl">
-            <div class="self-end transform borda-direita">
-                <img src="borda-direita.svg" alt="Ícone de Coração" class="" />
-            </div>
-        </div>
-
-        <!-- Selo de Cera Dourado / Botão de Abertura -->
-        <div class="absolute z-30 flex flex-col items-center justify-center pointer-events-auto">
-            <button id="open-doors-btn" class="selo-nome">
-                <img src="logo.svg" alt="Selo de Cera Dourado" class="w-full h-full rounded-full" />
-            </button>
-            <p
-                class="text-[9px] sm:text-xs font-cinzel text-stone-600 font-semibold tracking-widest uppercase mt-3 animate-pulse text-center">
-                Toque para deslacrar
-            </p>
-        </div>
-    </div>
-
     <!-- CONTEÚDO PRINCIPAL DO CONVITE -->
-    <main id="main-content" class="convite-main relative opacity-0 transition-opacity duration-1000">
+    <main id="main-content" class="convite-main relative">
         <!-- Flores decorativas: troque os arquivos destas duas imagens no VS Code -->
         <img class="flor-canto flor-superior-esquerdo" src="/borda-esquerda.svg" alt="" aria-hidden="true" />
 
@@ -614,6 +594,13 @@
                 <p class="convite-chamada">
                     Convidam para a cerimônia de seu casamento
                 </p>
+            </section>
+
+            <section class="mensagem-convite">
+                <p>Olá! Nossa cerimônia está chegando e gostaríamos de saber se está tudo certo e se podemos contar com sua presença no casamento de Denilson e Cristiane.</p>
+                <p>Se ainda não escolheu sua opção de presente, deixamos aqui as opções: <strong>R$ 250,00</strong> ou <strong>R$ 200,00</strong>.</p>
+                <p>Pedimos a gentileza de nos dar um retorno até <strong>12/12</strong> para que possamos organizar tudo com carinho.</p>
+                <p>Agradecemos muito pela atenção e pelo carinho! 🤍</p>
             </section>
 
             <section class="convite-evento">
@@ -642,6 +629,17 @@
             </p>
 
             <section class="convite-familia">
+                <p class="presente-text">
+                    Se ainda não escolheu sua opção de presente, toque em um valor para copiar a chave Pix:
+                </p>
+                <div class="opcoes-presenca" role="group" aria-label="Opções de presente via Pix">
+                    <button type="button" class="opcao-presenca opcao-presente" onclick="escolherPresente(this, 250)">
+                        R$ 250,00
+                    </button>
+                    <button type="button" class="opcao-presenca opcao-presente" onclick="escolherPresente(this, 200)">
+                        R$ 200,00
+                    </button>
+                </div>
                  <img
     src="Pix2.svg"
     alt="QR Code do Pix"
@@ -686,94 +684,25 @@
         </div>
     </main>
 
-    <!-- SCRIPT DE ABERTURA E EFEITOS -->
+    <!-- SCRIPTS DO CONVITE -->
     <script>
-        /* --- 1. ABERTURA DAS PORTAS 3D --- */
-        const gatefoldContainer = document.getElementById("gatefold-container");
-        const openBtn = document.getElementById("open-doors-btn");
-        const mainContent = document.getElementById("main-content");
-
-        openBtn.addEventListener("click", () => {
-            gatefoldContainer.classList.add("gatefold-open");
-
-            setTimeout(() => {
-                gatefoldContainer.style.display = "none";
-                mainContent.classList.remove("opacity-0");
-                initSparkleParticles();
-            }, 1200);
-        });
-
-
-        /* --- ANIMAÇÃO DE BRILHOS / PARTÍCULAS --- */
-        let canvas,
-            ctx,
-            particles = [];
-        function initSparkleParticles() {
-            canvas = document.getElementById("sparkle-canvas");
-            ctx = canvas.getContext("2d");
-
-            resizeCanvas();
-            window.addEventListener("resize", resizeCanvas);
-
-            const count = window.innerWidth < 640 ? 25 : 40;
-            particles = [];
-            for (let i = 0; i < count; i++) {
-                particles.push({
-                    x: Math.random() * canvas.width,
-                    y: Math.random() * canvas.height,
-                    radius: Math.random() * 1.5 + 0.5,
-                    color: "#ab3d57",
-                    alpha: Math.random() * 0.6 + 0.2,
-                    speedY: -(Math.random() * 0.4 + 0.1),
-                    speedX: Math.random() * 0.4 - 0.2,
-                });
-            }
-
-            animateParticles();
-        }
-
-        function resizeCanvas() {
-            if (canvas) {
-                canvas.width = window.innerWidth;
-                canvas.height = window.innerHeight;
-            }
-        }
-
-        function animateParticles() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-            particles.forEach((p) => {
-                p.y += p.speedY;
-                p.x += p.speedX;
-
-                if (p.y < 0) {
-                    p.y = canvas.height;
-                    p.x = Math.random() * canvas.width;
-                }
-
-                ctx.save();
-                ctx.globalAlpha = p.alpha;
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-                ctx.fillStyle = p.color;
-                ctx.shadowBlur = 6;
-                ctx.shadowColor = "#ab3d57";
-                ctx.fill();
-                ctx.restore();
-            });
-
-            requestAnimationFrame(animateParticles);
-        }
-
-        async function copiarPix() {
+        async function copiarPix(valor) {
     const chavePix = "b9b7d2f0-b4a6-4705-8ca0-096df65f2d02";
 
     try {
         await navigator.clipboard.writeText(chavePix);
-        alert("Chave Pix copiada.")
+        alert(valor ? `Chave Pix copiada. Presente de R$ ${valor},00 — muito obrigado!` : "Chave Pix copiada.")
     } catch (error) {
         alert("Não foi possível copiar a chave Pix.");
     }
+        }
+
+        function escolherPresente(botao, valor) {
+            document.querySelectorAll(".opcao-presente").forEach((b) => {
+                b.classList.remove("selecionado");
+            });
+            botao.classList.add("selecionado");
+            copiarPix(valor);
         }
 
         let respostaPresenca = null;
