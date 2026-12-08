@@ -369,9 +369,13 @@
         }
 
         .mensagem-convite {
-            margin-top: 36px;
+            margin: 40px auto 0;
+            padding: 38px 34px 30px;
+            background: #ffffff;
+            border: 1px solid #e6c687;
+            box-shadow: 0 12px 32px rgba(212, 175, 55, 0.16), inset 0 0 0 4px #faf8f5;
             font-size: clamp(12px, 1.5vw, 15px);
-            line-height: 1.7;
+            line-height: 1.75;
             letter-spacing: 0.03em;
         }
 
@@ -382,6 +386,21 @@
         .mensagem-convite strong {
             color: #790b2e;
             font-weight: 600;
+        }
+
+        .mensagem-saudacao {
+            font-family: "Alex Brush", cursive;
+            font-size: clamp(38px, 6vw, 54px);
+            line-height: 1;
+            color: #850b36;
+        }
+
+        .mensagem-assinatura {
+            margin-top: 18px;
+            font-family: "Alex Brush", cursive;
+            font-size: clamp(28px, 4.5vw, 38px);
+            line-height: 1.1;
+            color: #850b36;
         }
 
         .convite-evento {
@@ -572,6 +591,74 @@
 .confirmacao-erro {
     color: #ab3d57;
 }
+
+.presente-titulo {
+    margin: 0 0 14px;
+    font-family: "Cinzel", serif;
+    font-size: clamp(18px, 2.2vw, 22px);
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #790b2e;
+}
+
+.presente-divisor {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 0 0 18px;
+    color: #ab3d57;
+    font-size: 16px;
+}
+
+.presente-divisor::before,
+.presente-divisor::after {
+    content: "";
+    width: 70px;
+    height: 1px;
+    background: #d4af37;
+}
+
+.valores-presente {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 22px 0 8px;
+}
+
+.valor-presente {
+    min-width: 170px;
+    padding: 20px 26px 16px;
+    border: 1px solid #d4af37;
+    border-radius: 4px;
+    background: linear-gradient(160deg, #ffffff 0%, #faf8f5 100%);
+    box-shadow: 0 8px 24px rgba(212, 175, 55, 0.18);
+    text-align: center;
+}
+
+.valor-numero {
+    display: block;
+    font-family: "Cinzel", serif;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    background: linear-gradient(135deg, #aa8828 0%, #d4af37 45%, #85681a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.valor-rotulo {
+    display: block;
+    margin-top: 6px;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #6b655e;
+}
     </style>
 </head>
 
@@ -597,10 +684,12 @@
             </section>
 
             <section class="mensagem-convite">
-                <p>Olá! Nossa cerimônia está chegando e gostaríamos de saber se está tudo certo e se podemos contar com sua presença no casamento de Denilson e Cristiane.</p>
-                <p>Se ainda não escolheu sua opção de presente, deixamos aqui as opções: <strong>R$ 250,00</strong> ou <strong>R$ 200,00</strong>.</p>
+                <p class="mensagem-saudacao">Olá!</p>
+                <p>Nossa cerimônia está chegando e gostaríamos de saber se está tudo certo e se podemos contar com sua presença no casamento de Denilson e Cristiane.</p>
+                <p>Se ainda não escolheu sua opção de presente, deixamos aqui as opções: <strong>R$ 150,00</strong> ou <strong>R$ 200,00</strong>.</p>
                 <p>Pedimos a gentileza de nos dar um retorno até <strong>12/12</strong> para que possamos organizar tudo com carinho.</p>
-                <p>Agradecemos muito pela atenção e pelo carinho! 🤍</p>
+                <p>Agradecemos muito pela atenção e pelo carinho!</p>
+                <p class="mensagem-assinatura">Denilson &amp; Cristiane 🤍</p>
             </section>
 
             <section class="convite-evento">
@@ -629,16 +718,20 @@
             </p>
 
             <section class="convite-familia">
+                <h3 class="presente-titulo">Opções de Presente</h3>
+                <div class="presente-divisor">♥</div>
                 <p class="presente-text">
-                    Se ainda não escolheu sua opção de presente, toque em um valor para copiar a chave Pix:
+                    Se ainda não escolheu sua opção de presente, deixamos aqui as opções:
                 </p>
-                <div class="opcoes-presenca" role="group" aria-label="Opções de presente via Pix">
-                    <button type="button" class="opcao-presenca opcao-presente" onclick="escolherPresente(this, 250)">
-                        R$ 250,00
-                    </button>
-                    <button type="button" class="opcao-presenca opcao-presente" onclick="escolherPresente(this, 200)">
-                        R$ 200,00
-                    </button>
+                <div class="valores-presente">
+                    <div class="valor-presente">
+                        <span class="valor-numero">R$ 150,00</span>
+                        <span class="valor-rotulo">via Pix</span>
+                    </div>
+                    <div class="valor-presente">
+                        <span class="valor-numero">R$ 200,00</span>
+                        <span class="valor-rotulo">via Pix</span>
+                    </div>
                 </div>
                  <img
     src="Pix2.svg"
@@ -686,23 +779,15 @@
 
     <!-- SCRIPTS DO CONVITE -->
     <script>
-        async function copiarPix(valor) {
+        async function copiarPix() {
     const chavePix = "b9b7d2f0-b4a6-4705-8ca0-096df65f2d02";
 
     try {
         await navigator.clipboard.writeText(chavePix);
-        alert(valor ? `Chave Pix copiada. Presente de R$ ${valor},00 — muito obrigado!` : "Chave Pix copiada.")
+        alert("Chave Pix copiada.")
     } catch (error) {
         alert("Não foi possível copiar a chave Pix.");
     }
-        }
-
-        function escolherPresente(botao, valor) {
-            document.querySelectorAll(".opcao-presente").forEach((b) => {
-                b.classList.remove("selecionado");
-            });
-            botao.classList.add("selecionado");
-            copiarPix(valor);
         }
 
         let respostaPresenca = null;
