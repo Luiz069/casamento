@@ -514,6 +514,48 @@
     color: #ab3d57;
     transform: translateY(-2px);
 }
+
+.confirmacao-pergunta {
+    margin-top: 6px;
+    font-family: "Cinzel", serif;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    color: #790b2e;
+}
+
+.opcoes-presenca {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 6px 0 20px;
+}
+
+.opcao-presenca {
+    padding: 13px 24px;
+    border: 1px solid #ab3d57;
+    border-radius: 30px;
+    background: #ffffff;
+    color: #ab3d57;
+    font-family: "Cinzel", serif;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.opcao-presenca:hover {
+    transform: translateY(-2px);
+}
+
+.opcao-presenca.selecionado {
+    background: #ab3d57;
+    color: #ffffff;
+}
+
+.confirmacao-erro {
+    color: #ab3d57;
+}
     </style>
 </head>
 
@@ -619,6 +661,18 @@
 
             <section class="confirmacao-presenca">
     <p>Esperamos você para celebrar esse momento especial!</p>
+    <p class="confirmacao-pergunta">Você vai comparecer?</p>
+
+    <div class="opcoes-presenca" role="group" aria-label="Confirmar presença">
+        <button type="button" class="opcao-presenca" data-resposta="sim" onclick="selecionarPresenca(this)">
+            Sim, eu vou!
+        </button>
+        <button type="button" class="opcao-presenca" data-resposta="nao" onclick="selecionarPresenca(this)">
+            Não vou poder ir
+        </button>
+    </div>
+
+    <p class="confirmacao-erro" id="erro-presenca" hidden>Escolha uma das opções acima para enviar.</p>
 
     <a
         href="#"
@@ -626,7 +680,7 @@
         class="botao-confirmar"
         onclick="confirmarPresenca(event)"
     >
-        CONFIRMAR PRESENÇA
+        ENVIAR PELO WHATSAPP
     </a>
             </section>
         </div>
@@ -722,13 +776,30 @@
     }
         }
 
+        let respostaPresenca = null;
+
+        function selecionarPresenca(botao) {
+            respostaPresenca = botao.dataset.resposta;
+            document.querySelectorAll(".opcao-presenca").forEach((b) => {
+                b.classList.remove("selecionado");
+            });
+            botao.classList.add("selecionado");
+            document.getElementById("erro-presenca").hidden = true;
+        }
+
         function confirmarPresenca(event) {
     event.preventDefault();
 
+    if (!respostaPresenca) {
+        document.getElementById("erro-presenca").hidden = false;
+        return;
+    }
+
     const numeroWhatsApp = "5598984450443";
 
-    const mensagem =
-        "Olá! Gostaria de confirmar minha presença no casamento de Denílson e Cristiane, no dia 19 de dezembro de 2026. ❤️";
+    const mensagem = respostaPresenca === "sim"
+        ? "Olá! Gostaria de confirmar minha presença no casamento de Denilson e Cristiane, no dia 19 de dezembro de 2026. ❤️"
+        : "Olá! Infelizmente não poderei comparecer ao casamento de Denilson e Cristiane, no dia 19 de dezembro de 2026. Desejo muitas felicidades ao casal! ❤️";
 
     const link = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensagem)}`;
 
